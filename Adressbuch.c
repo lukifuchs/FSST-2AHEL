@@ -24,24 +24,29 @@ Was wir brauchen(ausgeschnitten aus angabe)*/
 
 struct contact{
 
-    
 
 };
 
 
-void menu()
-{
-    printf("Wilkommen in Ihrem Adressbuch!");
-    printf("Hallo, wie kann ich Ihnen helfen ?");
-    printf("{1}--Kontakt anlegen");
-    printf("{2}--Kontakte auflisten/suchen");
-    printf("{3}--Kontakte finden");
-    printf("{4}--Kontakte bearbeiten");
-    printf("{5}--Kontakte löschen");
-    printf("{6}-- schließen");
+int menu()
+{   
 
+    int answer;
+    int corect;
 
+    printf("Wilkommen in Ihrem Adressbuch!\n");
+    printf("Hallo, wie kann ich Ihnen helfen ?\n");
+    printf("{1}--Kontakt anlegen\n");
+    printf("{2}--Kontakte auflisten/suchen\n");
+    printf("{3}--Kontakte finden\n");
+    printf("{4}--Kontakte bearbeiten\n");
+    printf("{5}--Kontakte löschen\n");
+    printf("{6}-- schließen\n");
 
+    scanf("%d",&answer);   
+    return answer;
+
+    if()
 }
 
 create()
@@ -78,7 +83,7 @@ delete()
 
 int main()
 {
-
+    menu();
     
     return 0;
 }
