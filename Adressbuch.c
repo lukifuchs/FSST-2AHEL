@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include<string.h>
 
 /*Kundenanforderung – Digitales Adressbuch
 Was wir brauchen(ausgeschnitten aus angabe)*/
@@ -21,12 +22,11 @@ Was wir brauchen(ausgeschnitten aus angabe)*/
 //verständliche Rückmeldung geben.
 //Es wäre ziemlich lästig, wenn sich das Programm deswegen einfach beendet.
 //Für den ersten Entwurf reicht es mir, wenn ich die Kontakte während der Verwendung des Programms zuverlässig verwalten kann.
-
 struct contact{
-
-
+    char Vorname[100];
+    char Nachname[100];
+    char email[100];
 };
-
 
 int menu()
 {   
@@ -34,47 +34,71 @@ int menu()
     int answer;
     int corect;
 
-    printf("Wilkommen in Ihrem Adressbuch!\n");
-    printf("Hallo, wie kann ich Ihnen helfen ?\n");
+    printf("\nWilkommen in Ihrem Adressbuch!\n");
+    printf("Hallo, wie kann ich Ihnen helfen?\n");
     printf("{1}--Kontakt anlegen\n");
     printf("{2}--Kontakte auflisten/suchen\n");
     printf("{3}--Kontakte finden\n");
     printf("{4}--Kontakte bearbeiten\n");
-    printf("{5}--Kontakte löschen\n");
-    printf("{6}-- schließen\n");
+    printf("{5}--Kontakte entfernen\n");
+    printf("{6}-- exit\n");
 
+    printf("Was wollen sie tun :");
     scanf("%d",&answer);   
+
+
+    if(answer<1||answer>6||answer==sizeof(float))
+    {
+        printf("Falsche Eingabe!\n\n");
+        return -1;
+    }
     return answer;
+}
+//crud -> CREATE; READ; UPDATE; DELETE
 
-    if()
+int Exit()
+{
+    printf("Fertig");
+    return 1;
 }
 
-create()
+void dump(struct contact*c)
+{
+    printf("Name: %s %s | Email: %s\n", c->Vorname, c->Nachname, c->email);
+}
+
+
+
+void create(struct contact *c)
+{
+    printf("Wie heißt Ihr neuer Mitarbeiter:");
+    scanf("%s %s",&c->Vorname,&c->Nachname);
+    printf("Wie ist die Email Ihres neuen Mitarbeiters :");
+    scanf("%s",&c-> email);
+
+
+}
+
+void list()
 {
 
 
 }
 
-list()
-{
-
-
-}
-
-find ()
+void find()
 {
 
 
 
 }
 
-modify()
+void modify()
 {
 
 
 }
-
-delete()
+ 
+void delete()
 {
 
 
@@ -83,7 +107,12 @@ delete()
 
 int main()
 {
-    menu();
-    
+    while(1==1)
+    {
+       int auswhal= menu();
+    }
+
     return 0;
+    
+
 }
