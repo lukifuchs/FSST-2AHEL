@@ -47,7 +47,7 @@ int menu()
     scanf("%d",&answer);   
 
 
-    if(answer<1||answer>6||answer==sizeof(float))
+    if(answer<1||answer>6)
     {
         printf("Falsche Eingabe!\n\n");
         return -1;
@@ -58,8 +58,8 @@ int menu()
 
 int Exit()
 {
-    printf("Fertig");
-    return 1;
+    printf("Vielen Dank fürs Verwenden :)ss");
+    return -1;
 }
 
 void dump(struct contact*c)
@@ -109,7 +109,12 @@ int main()
 {
     while(1==1)
     {
-       int auswhal= menu();
+       int auswahl= menu();
+       if(auswahl==0)
+        if(Exit()==-1)
+        {
+            break;
+        }
     }
 
     return 0;
